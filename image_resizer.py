@@ -1,0 +1,27 @@
+
+import os
+from PIL import Image
+
+def resize_images(input_folder, output_folder, size=(800, 600)):
+    if not os.path.exists(output_folder):
+        os.makedirs(output_folder)
+
+    for filename in os.listdir(input_folder):
+        file_path = os.path.join(input_folder, filename)
+
+        if filename.lower().endswith((".png", ".jpg", ".jpeg", ".bmp", ".gif")):
+            try:
+                img = Image.open(file_path)
+                img_resized = img.resize(size)
+                save_path = os.path.join(output_folder, filename)
+                img_resized.save(save_path)
+                print(f"✅ Resized and saved: {save_path}")
+            except Exception as e:
+                print(f"❌ Could not process {filename}: {e}")
+
+if __name__ == "__main__":
+    input_folder = "input_images"
+    output_folder = "resized_images"
+    resize_size = (800, 600)
+
+    resize_images(input_folder, output_folder, resize_size)
